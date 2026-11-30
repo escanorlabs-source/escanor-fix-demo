@@ -18,6 +18,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+      - name: Newsletter sign-up settings
+        env: { NEWSLETTER_KEY: "${{ secrets.NEWSLETTER_KEY }}" }
+        run: |
+          if [ -z "$NEWSLETTER_KEY" ]; then echo "::error::NEWSLETTER_KEY is not set (the newsletter service key)"; exit 1; fi
+          echo "window.NEWSLETTER_READY = true;" > newsletter-config.js
       - uses: actions/upload-pages-artifact@v3
         with: { path: . }
       - uses: actions/deploy-pages@v4
