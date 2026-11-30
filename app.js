@@ -6,7 +6,7 @@ function signupMessage(email) {
 }
 
 function wire(doc) {
-  const button = doc.getElementById('signup');
+  const button = doc.getElementById('signup-button');
   if (!button) return false;
   button.addEventListener('click', () => {
     doc.getElementById('msg').textContent = signupMessage(doc.getElementById('email').value);
