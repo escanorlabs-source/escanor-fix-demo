@@ -8,7 +8,9 @@ function signupMessage(email) {
 function wire(doc) {
   const button = doc.getElementById('signup');
   if (!button) return false;
-  button.addEventListener('click', () => {
+  button.addEventListener('click', (event) => {
+    // The button sits in a form: stop the page from reloading and wiping the message.
+    if (event && event.preventDefault) event.preventDefault();
     doc.getElementById('msg').textContent = signupMessage(doc.getElementById('email').value);
   });
   return true;
