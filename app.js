@@ -9,6 +9,8 @@ function wire(doc) {
   const button = doc.getElementById('signup');
   if (!button) return false;
   button.addEventListener('click', (event) => {
+    // The button sits in a form: stop the page reloading so the thank-you stays.
+    event.preventDefault();
     doc.getElementById('msg').textContent = signupMessage(doc.getElementById('email').value);
   });
   return true;
