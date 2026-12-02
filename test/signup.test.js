@@ -10,7 +10,7 @@ function pageFromHtml() {
   const els = {};
   for (const m of html.matchAll(/id="([^"]+)"/g)) {
     const handlers = {};
-    els[m[1]] = { id: m[1], value: '', textContent: '', addEventListener: (ev, fn) => { handlers[ev] = fn; }, click: () => handlers.click && handlers.click() };
+    els[m[1]] = { id: m[1], value: '', textContent: '', addEventListener: (ev, fn) => { handlers[ev] = fn; }, click: () => { const ev = { defaultPrevented: false, preventDefault() { this.defaultPrevented = true; } }; if (handlers.click) handlers.click(ev); return ev; } };
   }
   return { getElementById: (id) => els[id] || null, els };
 }
@@ -26,4 +26,12 @@ test('tapping Sign up shows the message', () => {
   doc.els.email.value = 'a@b.co';
   doc.els.signup.click();
   assert.strictEqual(doc.els.msg.textContent, 'Thanks! We will write to a@b.co.');
+});
+
+test('tapping Sign up does not reload the page', () => {
+  const doc = pageFromHtml();
+  wire(doc);
+  doc.els.email.value = 'a@b.co';
+  const ev = doc.els.signup.click();
+  assert.ok(ev.defaultPrevented, 'the form must not be sent, or the page reloads and the thank-you vanishes');
 });
